@@ -1,5 +1,5 @@
 // Complicated Bees: Genetic Industry, unofficial NeoForge 26.x port.
-// Build one Minecraft target per invocation: -PmcTarget=26.1.2 (default) or -PmcTarget=26.2.
+// Build one Minecraft target per invocation: -PmcTarget=26.1.2 (default) or -PmcTarget=26.2 or -PmcTarget=26.3.
 // build-port.ps1 builds both targets with separate project caches.
 plugins {
     id 'java-library'
@@ -7,10 +7,10 @@ plugins {
 }
 
 def mcTarget = providers.gradleProperty('mcTarget').getOrElse('26.1.2')
-if (!(mcTarget in ['26.1.2', '26.2'])) throw new GradleException("Unsupported target: ${mcTarget}")
-def neoVersion = mcTarget == '26.1.2' ? '26.1.2.122' : '26.2.0.93'
-def jeiVersion = mcTarget == '26.1.2' ? '29.47.0.111' : '30.42.0.237'
-def jadeVersion = mcTarget == '26.1.2' ? '26.1.12+neoforge' : '26.2.10+neoforge'
+if (!(mcTarget in ['26.1.2', '26.2', '26.3'])) throw new GradleException("Unsupported target: ${mcTarget}")
+def neoVersion = ['26.1.2':'26.1.2.122', '26.2':'26.2.0.93', '26.3':'26.3.0.101'][mcTarget]
+def jeiVersion = ['26.1.2':'29.47.0.111', '26.2':'30.42.0.237', '26.3':'31.17.0.108'][mcTarget]
+def jadeVersion = ['26.1.2':'26.1.12+neoforge', '26.2':'26.2.10+neoforge', '26.3':'26.3.5+neoforge'][mcTarget]
 
 // Complicated Bees dependency: the Complicated Bees 26.x port jar for the same Minecraft target.
 // Default location: libs/<minecraft>/complicated_bees-neoforge-*.jar (exactly one).
@@ -97,6 +97,34 @@ if (providers.gradleProperty('validatePort').isPresent() || providers.gradleProp
     }
     neoForge.mods { bees_port_validation { sourceSet(sourceSets.validation) } }
     if (providers.gradleProperty('clientValidation').isPresent()) {
-        neoForge.runs.configureEach { systemProperty 'bees.validation.client', 'true'; systemProperty 'bees.validation.port', mcTarget == '26.1.2' ? '25661' : '25662' }
+        neoForge.runs.configureEach { systemProperty 'bees.validation.client', 'true'; systemProperty 'bees.validation.port', ['26.1.2':'25661', '26.2':'25662', '26.3':'25663'][mcTarget] }
+    }
+}
+
+if (mcTarget == '26.3') {
+    sourceSets {
+        verification {
+            java.srcDir 'src/gametest263/java'
+            resources.srcDir 'src/gametest263/resources'
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += output + compileClasspath + sourceSets.main.runtimeClasspath
+        }
+    }
+    neoForge.addModdingDependenciesTo(sourceSets.verification)
+    def checkedMod = neoForge.mods.getByName('genindustry_bees')
+    def checksMod = neoForge.mods.create('genindustry_bees_checks') { sourceSet sourceSets.verification }
+    def ordinaryMods = [checkedMod]
+    if (project.hasProperty('validatePort') || project.hasProperty('clientValidation')) ordinaryMods += neoForge.mods.getByName('bees_port_validation')
+    neoForge.runs.client.loadedMods = ordinaryMods
+    neoForge.runs.server.loadedMods = ordinaryMods
+    neoForge.runs {
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run/26.3/gametest')
+            loadedMods = [checkedMod, checksMod]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'genindustry_bees_checks'
+            jvmArgument '-Xmx4G'
+            jvmArgument '-XX:ActiveProcessorCount=4'
+        }
     }
 }
