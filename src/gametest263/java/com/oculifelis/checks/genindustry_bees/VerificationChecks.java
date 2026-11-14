@@ -30,10 +30,11 @@ public final class VerificationChecks {
     private static final String TARGET = "genindustry_bees";
     private static final Logger LOG = LogUtils.getLogger();
     private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, ID);
-    private static final List<String> TESTS = List.of("registered_items_have_names_and_models", "recipe_resources_load");
+    private static final List<String> TESTS = List.of("registered_items_have_names_and_models", "recipe_resources_load", "bee_and_genetic_machines");
     static {
         FUNCTIONS.register(TESTS.get(0), () -> VerificationChecks::items);
         FUNCTIONS.register(TESTS.get(1), () -> VerificationChecks::recipes);
+        FUNCTIONS.register(TESTS.get(2), () -> MachineChecks::verify);
     }
 
     public VerificationChecks(IEventBus bus) {
