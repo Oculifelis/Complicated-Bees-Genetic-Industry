@@ -69,7 +69,7 @@ For the connected-client checks, prepare the target, start the server and wait f
 .\gradlew.bat runClient '-PmcTarget=26.2' '-PclientValidation' '-PwithJei' '-PwithJade' --project-cache-dir .gradle/26.2 --console=plain
 ```
 
-The recorded reports and screenshots from the original runs are in `evidence/26.1.2` and `evidence/26.2`. See [PORT_STATUS.md](PORT_STATUS.md) for what was and was not verified; complete gameplay parity is not claimed. `tools/README.md` describes the other scripts.
+The recorded reports and screenshots from the original runs are in `evidence/26.1.2` and `evidence/26.2`. Complete gameplay parity is not claimed. `tools/README.md` describes the other scripts.
 
 ## Credits and licence
 
