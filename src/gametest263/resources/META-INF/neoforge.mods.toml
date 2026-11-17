@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-or-later"
+[[mods]]
+modId="genindustry_bees_checks"
+version="1"
+displayName="genindustry_bees checks"
