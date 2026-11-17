@@ -9,6 +9,7 @@ plugins {
 def mcTarget = providers.gradleProperty('mcTarget').getOrElse('26.1.2')
 if (!(mcTarget in ['26.1.2', '26.2'])) throw new GradleException("Unsupported target: ${mcTarget}")
 def neoVersion = mcTarget == '26.1.2' ? '26.1.2.122' : '26.2.0.93'
+def neoMinVersion = mcTarget == '26.1.2' ? '26.1.2.71' : '26.2.0.57'
 def jeiVersion = mcTarget == '26.1.2' ? '29.47.0.111' : '30.42.0.237'
 def jadeVersion = mcTarget == '26.1.2' ? '26.1.12+neoforge' : '26.2.10+neoforge'
 
@@ -79,7 +80,7 @@ tasks.named('processResources') {
         if (overlay.isFile() && entry.file.canonicalFile != overlay.canonicalFile) entry.exclude()
     }
     filesMatching('META-INF/neoforge.mods.toml') {
-        expand mod_version: project.version, minecraft_version: mcTarget, neo_version: neoVersion
+        expand mod_version: project.version, minecraft_version: mcTarget, neo_version: neoVersion, neo_min_version: neoMinVersion
     }
 }
 
