@@ -6,13 +6,14 @@ modId="genindustry_bees"
 version="${mod_version}"
 displayName="Complicated Bees: Genetic Industry"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/genetic-industry-unofficial"
-iconFile="genindustry_logo.png"
+logoFile="genindustry_logo.png"
+logoBlur=false
 authors="TheSmartNoob880, Oculifelis"
 description='''Gene extraction, templates and imprinting for Complicated Bees. Unofficial 26.x port.'''
 [[dependencies.genindustry_bees]]
 modId="neoforge"
 type="required"
-versionRange="[${neo_version},)"
+versionRange="[${neo_min_version},)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.genindustry_bees]]
