@@ -1,5 +1,7 @@
 # Complicated Bees: Genetic Industry, unofficial NeoForge 26.x port
 
+Use the Fundamentum guide key (G by default) to open this mod’s illustrated guide. Look up a covered item by pressing the same key over it in an inventory.
+
 This branch (`port/26.x`) ports TheSmartNoob880's [Complicated Bees: Genetic Industry](https://github.com/TheSmartNoob880/Complicated-Bees-Genetic-Industry) 1.0.0 to Minecraft Java **26.1.2** and **26.2** on NeoForge. It is not an official upstream release. The original README and credits are kept as [README.txt](README.txt) and [CREDITS.txt](CREDITS.txt).
 
 The branch starts at upstream `master` revision `68fceb01e926f18de1a76591b8691bdb75353bd9`, so GitHub's compare view shows exactly what the port changed.

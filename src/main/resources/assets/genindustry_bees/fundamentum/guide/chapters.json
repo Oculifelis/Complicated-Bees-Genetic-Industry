@@ -1,0 +1,11 @@
+{
+  "title": "Genetic Industry",
+  "icon": "genindustry_bees:genome_extractor",
+  "chapters": [
+    {
+      "id": "field_guide",
+      "title": "Genetic Industry",
+      "icon": "genindustry_bees:genome_extractor"
+    }
+  ]
+}

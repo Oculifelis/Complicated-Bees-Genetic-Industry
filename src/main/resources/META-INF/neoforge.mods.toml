@@ -28,3 +28,10 @@ type="required"
 versionRange="[3.6.2,)"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.genindustry_bees]]
+modId="fundamentum"
+type="required"
+versionRange="[2.0.0,)"
+ordering="AFTER"
+side="BOTH"
